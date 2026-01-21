@@ -1,0 +1,22 @@
+public class Solution {
+    static final int MOD = 1000000007;
+    public int solve(int n) {
+        return (int)(countSetBits(n) % MOD);
+    }
+    public long countSetBits(int n) {
+        if (n == 0) return 0;
+        // Step 1: find p = floor(log2(n))
+        int p = (int)(Math.log(n) / Math.log(2));
+        // Step 2: sum of set bits from 1 to (2^p - 1)
+        long sum = ((long)p * (1L << (p - 1))) % MOD;
+        // Step 3: remaining = n - 2^p + 1
+        long remaining = (n - (1L << p) + 1) % MOD;
+        // Step 4: add MSB contribution
+        sum = (sum + remaining) % MOD;
+        // Step 5: recursion for remaining part
+        long rest = n - (1L << p);
+        sum = (sum + countSetBits((int)rest)) % MOD;
+
+        return sum;
+    }
+}
